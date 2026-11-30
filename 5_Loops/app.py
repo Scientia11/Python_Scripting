@@ -381,6 +381,7 @@ securityLogs = ["2026-11-21 ALERT FAILED_LOGIN FROM 192.168.1.10", "2026-11-21 I
 # 10. Print a final investigation summary containing all your counts.
 # Bonus challenge: Use for...else to display "Log analysis completed successfully." after all log entries have been processed.
 
+# ANSWER
 totalAlertLogs = 0
 totalFailedLogin = 0
 totalMalwareDetected = 0
@@ -391,6 +392,23 @@ extractedIPs = []
 for log in securityLogs:
     log = log.upper()
 
+    date = log[0:10]
+    extractedDates.append(date)
+
+    # # IP = log[]
+    # counter = 0
+    # for itemIndex in range(0, len(log)):
+    #     if log[itemIndex] == " ":
+    #         counter += 1
+    #         print("index: ",itemIndex,"counter:", counter)
+
+
+    #         while counter == 4:
+    #             IP = log[counter:]
+    #             extractedIPs.append(IP)
+    #             break
+
+
     if ("ALERT" in log):
         totalAlertLogs += 1
 
@@ -400,9 +418,17 @@ for log in securityLogs:
     if ("MALWARE_DETECTED" in log):
         totalMalwareDetected += 1
 
+    
 
 
+print("EXTRACTED DATES")
+for date in extractedDates:
+    print(date)
 
+# for IP in extractedIPs:
+#     print(IP)
+
+print("")
 print("Total ALERT Logs: ", totalAlertLogs)
 print("Total FAILED_LOGIN Logs: ", totalFailedLogin)
 print("Total MALWARE_DETECTED Logs: ", totalMalwareDetected)
@@ -410,3 +436,92 @@ print("Total MALWARE_DETECTED Logs: ", totalMalwareDetected)
 
 
 
+# Exercise 1 — Failed Login Monitoring
+# Intermediate
+# You are monitoring repeated failed login attempts against a server.
+# failedAttempts = 0maximumAttempts = 5
+
+
+
+# Tasks:
+# 1. Use a while loop to simulate five failed login attempts.
+# 2. Increase failedAttempts by 1 during each iteration.
+# 3. Display the current attempt number.
+# 4. When the number of attempts reaches 3, print "WARNING: Multiple failed login attempts detected!".
+# 5. When the attempts reach 5, print "ALERT: Account temporarily locked!".
+# 6. Ensure the loop terminates when the maximum attempts are reached.
+# Challenge: Modify the program so that it stops immediately when failedAttempts reaches 3 instead of continuing to 5.
+# Exercise 2 — Password Authentication System
+# Intermediate–Advanced
+# You are developing a basic authentication system.
+# correctPassword = "SOC@2026"attempts = 0maximumAttempts = 3
+
+
+
+# Tasks:
+# 1. Use a while loop to allow the user to enter a password.
+# 2. If the password is correct, display "Access granted!" and terminate the loop.
+# 3. If the password is incorrect, increase the attempt counter.
+# 4. Display the number of attempts remaining.
+# 5. If the user exhausts all three attempts, display "ACCESS DENIED: Account locked!".
+# 6. Ensure the user cannot continue entering passwords after exhausting the attempts.
+# Challenge: Use a Boolean variable called authenticated to control the loop rather than relying only on the attempt counter.
+# Exercise 3 — Network Threat Detection
+# Advanced
+# A SOC analyst is monitoring incoming connection attempts from a particular IP address.
+# connectionAttempts = [2, 4, 7, 1, 9, 3, 12, 5]index = 0suspiciousThreshold = 8
+
+
+
+# Tasks:
+# 1. Use a while loop to examine every item in connectionAttempts.
+# 2. Print each connection count.
+# 3. Whenever a connection count is greater than or equal to 8, print "Suspicious connection activity detected!".
+# 4. Count the number of suspicious connection events.
+# 5. Count the total number of connection attempts across all recorded entries.
+# 6. After processing the list, display a summary of your findings.
+# Challenge: Modify your program to stop processing immediately when the first connection count greater than or equal to 8 is detected. Use break.
+# Exercise 4 — SOC Alert Investigation Menu
+# Advanced
+# You are building a simple command-line SOC investigation menu.
+
+# Your program should repeatedly display the following options:
+# ===== SOC INVESTIGATION MENU =====
+
+# 1. View security alert
+# 2. View incident status
+# 3. View analyst information
+# 4. Exit
+
+# Select an option:
+
+
+# Tasks:
+# 1. Use a while loop to keep displaying the menu.
+# 2. Accept the user's selection using input().
+# 3. If the user enters 1, display "Displaying security alerts...".
+# 4. If the user enters 2, display "Current incident status: Under Investigation".
+# 5. If the user enters 3, display "Analyst: SOC Analyst Level 1".
+# 6. If the user enters 4, display "Exiting investigation system..." and terminate the loop.
+# 7. If the user enters an invalid option, display "Invalid selection. Try again.".
+# Challenge: Count the number of times the user selects an invalid option. When the count reaches 3, terminate the program and display "Too many invalid selections. Session terminated.".
+# Exercise 5 — Mini SOC Brute-Force Detection Simulator
+# Advanced
+# This exercise combines while loops, lists, conditional statements, Boolean variables, and counters.
+
+# You are monitoring login attempts from multiple IP addresses.
+# loginAttempts = [    "192.168.1.10",    "10.0.0.5",    "192.168.1.10",    "172.16.0.8",    "192.168.1.10",    "10.0.0.5",    "192.168.1.10",    "45.33.32.156"]index = 0targetIP = "192.168.1.10"failedAttempts = 0threshold = 3
+
+
+
+# Tasks:
+# 1. Use a while loop to examine every IP address in loginAttempts.
+# 2. Compare each IP address with targetIP.
+# 3. Every time the target IP appears, increase failedAttempts by 1.
+# 4. Display the number of occurrences of the target IP.
+# 5. When the number of occurrences exceeds the threshold, display "CRITICAL ALERT: Possible brute-force attack detected!".
+# 6. Display the final number of occurrences after processing the list.
+# Bonus challenges:
+# - Modify the program to stop processing immediately when the target IP exceeds the threshold.
+# - Use a Boolean variable called attackDetected to track whether a possible brute-force attack has been detected.
+# - Explain the difference between using break and allowing the while loop to finish naturally.
