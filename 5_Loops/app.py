@@ -436,12 +436,10 @@ print("Total MALWARE_DETECTED Logs: ", totalMalwareDetected)
 
 
 
-# Exercise 1 — Failed Login Monitoring
-# Intermediate
+# Exercise 11 — Failed Login Monitoring
 # You are monitoring repeated failed login attempts against a server.
-# failedAttempts = 0maximumAttempts = 5
-
-
+failedAttempts = 0
+maximumAttempts = 5
 
 # Tasks:
 # 1. Use a while loop to simulate five failed login attempts.
@@ -450,13 +448,27 @@ print("Total MALWARE_DETECTED Logs: ", totalMalwareDetected)
 # 4. When the number of attempts reaches 3, print "WARNING: Multiple failed login attempts detected!".
 # 5. When the attempts reach 5, print "ALERT: Account temporarily locked!".
 # 6. Ensure the loop terminates when the maximum attempts are reached.
-# Challenge: Modify the program so that it stops immediately when failedAttempts reaches 3 instead of continuing to 5.
-# Exercise 2 — Password Authentication System
-# Intermediate–Advanced
+
+print("Failed Login Monitoring")
+while failedAttempts <= 5:
+    print(f"Attempts Count: {failedAttempts}")
+
+    if failedAttempts == 3:
+        print("WARNING: Multiple failed login attempts detected!")
+
+    if failedAttempts == 5:
+        print("ALERT: Account temporarily locked!")
+
+    failedAttempts += 1
+    print("")
+
+
+
+# Exercise 12 — Password Authentication System
 # You are developing a basic authentication system.
-# correctPassword = "SOC@2026"attempts = 0maximumAttempts = 3
-
-
+correctPassword = "SOC@2026"
+attempts = 0
+maximumAttempts = 3
 
 # Tasks:
 # 1. Use a while loop to allow the user to enter a password.
@@ -466,6 +478,32 @@ print("Total MALWARE_DETECTED Logs: ", totalMalwareDetected)
 # 5. If the user exhausts all three attempts, display "ACCESS DENIED: Account locked!".
 # 6. Ensure the user cannot continue entering passwords after exhausting the attempts.
 # Challenge: Use a Boolean variable called authenticated to control the loop rather than relying only on the attempt counter.
+
+userPassword = ""
+
+while userPassword != correctPassword:
+    print(f"Remaining Attempts: {maximumAttempts - attempts}")
+    userPassword = input("Enter your password: ")
+
+    attempts += 1
+
+    if userPassword == correctPassword:
+        print("Access granted!")
+        break
+    elif attempts == maximumAttempts:
+        print("ACCESS DENIED: Account locked!")
+        break
+
+    print("")
+
+
+
+
+
+
+
+
+
 # Exercise 3 — Network Threat Detection
 # Advanced
 # A SOC analyst is monitoring incoming connection attempts from a particular IP address.
