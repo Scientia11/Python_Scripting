@@ -12,3 +12,24 @@ def greetVisitor(firstName, lastName):
 
 greetVisitor("Godsway", "Addo")
 greetVisitor("Peter", "Dawoe")
+
+
+# TYPES  OF FUNCTIONS
+# 1. functions that perform a task
+def greeting(name):
+    print(f"Hello, {name}!")
+
+greeting("Godsway")
+
+
+# 2. functions that calculate a value
+def getGreeting(name):
+    return f"Hello, {name}!"
+
+message = getGreeting("Ben")
+
+print(message)
+
+
+# In python functions return None by default
+print(print())
