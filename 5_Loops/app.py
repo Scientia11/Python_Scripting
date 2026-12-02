@@ -499,17 +499,11 @@ while userPassword != correctPassword:
 
 
 
-
-
-
-
-
-# Exercise 3 — Network Threat Detection
-# Advanced
+# Exercise 13 — Network Threat Detection
 # A SOC analyst is monitoring incoming connection attempts from a particular IP address.
-# connectionAttempts = [2, 4, 7, 1, 9, 3, 12, 5]index = 0suspiciousThreshold = 8
-
-
+connectionAttempts = [2, 4, 7, 1, 9, 3, 12, 5]
+index = 0
+suspiciousThreshold = 8
 
 # Tasks:
 # 1. Use a while loop to examine every item in connectionAttempts.
@@ -519,6 +513,34 @@ while userPassword != correctPassword:
 # 5. Count the total number of connection attempts across all recorded entries.
 # 6. After processing the list, display a summary of your findings.
 # Challenge: Modify your program to stop processing immediately when the first connection count greater than or equal to 8 is detected. Use break.
+
+suspiciousConnections = 0
+totalConnections = 0
+
+while index < len(connectionAttempts):
+    print("Attempts: ",connectionAttempts[index])
+
+    if connectionAttempts[index] >= 8:
+        print("Suspicious connection activity detected!")
+        suspiciousConnections += 1
+
+    totalConnections += connectionAttempts[index]
+
+    print("")
+
+    index += 1
+
+
+threatReport = f"""
+==== NETWORK THREAT DETECTION REPORT ====
+Suspicious Connections: {suspiciousConnections}
+Total Connections: {totalConnections}
+"""
+
+print(threatReport)
+
+
+
 # Exercise 4 — SOC Alert Investigation Menu
 # Advanced
 # You are building a simple command-line SOC investigation menu.
