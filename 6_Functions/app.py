@@ -50,3 +50,14 @@ def decreament(number, by=2):
 print(decreament(10))
 
 
+# Passing Variable Number of Arguments(prefix the parameter with an asteris)
+def multiply(*numbers):
+    total = 1
+
+    for number in numbers:
+        total *= number
+
+    return total
+
+ 
+print(multiply(3, 5, 2, 6, 6, 9))
