@@ -31,5 +31,12 @@ message = getGreeting("Ben")
 print(message)
 
 
-# In python functions return None by default
+# In python functions return None by default if the programmer does not return anything
 print(print())
+
+
+# Keyword Arguments
+def increament(number, by):
+    return number + by
+
+print(increament(5, by=3))
