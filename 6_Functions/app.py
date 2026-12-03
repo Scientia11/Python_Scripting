@@ -40,3 +40,13 @@ def increament(number, by):
     return number + by
 
 print(increament(5, by=3))
+
+
+
+# Default Parameters
+def decreament(number, by=2):
+    return number - by
+
+print(decreament(10))
+
+
