@@ -61,3 +61,30 @@ def multiply(*numbers):
 
  
 print(multiply(3, 5, 2, 6, 6, 9))
+
+
+
+# **Args
+def saveStudent(**student):
+    print(student)
+
+saveStudent(id=2526140138, name="Godsway Addo", age=25)
+
+
+
+# EXERCISE 1
+def fizzBuzz(input):
+    print("Input:", input)
+
+    if (input % 3 == 0) and (input % 5 == 0):
+        return "FizzBuzz"
+    elif (input % 3 == 0):
+        return "Fizz"
+    elif (input % 5 == 0):
+        return "Buzz"
+    else:
+        return input
+
+
+print(fizzBuzz(7))
+
