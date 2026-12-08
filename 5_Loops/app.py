@@ -541,8 +541,7 @@ print(threatReport)
 
 
 
-# Exercise 4 — SOC Alert Investigation Menu
-# Advanced
+# Exercise 14 — SOC Alert Investigation Menu
 # You are building a simple command-line SOC investigation menu.
 
 # Your program should repeatedly display the following options:
@@ -555,7 +554,6 @@ print(threatReport)
 
 # Select an option:
 
-
 # Tasks:
 # 1. Use a while loop to keep displaying the menu.
 # 2. Accept the user's selection using input().
@@ -565,7 +563,45 @@ print(threatReport)
 # 6. If the user enters 4, display "Exiting investigation system..." and terminate the loop.
 # 7. If the user enters an invalid option, display "Invalid selection. Try again.".
 # Challenge: Count the number of times the user selects an invalid option. When the count reaches 3, terminate the program and display "Too many invalid selections. Session terminated.".
-# Exercise 5 — Mini SOC Brute-Force Detection Simulator
+
+menu = f"""
+===== SOC INVESTIGATION MENU =====
+
+1. View security alert
+2. View incident status
+3. View analyst information
+4. Exit
+
+"""
+userInput = 0
+
+while not userInput:
+    print(menu)
+
+    userInput = int(input("Select an option:"))
+
+    if userInput == 1:
+        print("Displaying security alerts...")
+    elif userInput == 2:
+        print("Current incident status: Under Investigation")
+    elif userInput == 3:
+        print("Analyst: SOC Analyst Level 1")
+    elif userInput == 4:
+        print("Exiting investigation system...")
+        break
+    else:
+        print("Invalid selection. Try again.")
+        userInput = 0
+
+    
+
+
+
+
+
+
+
+# Exercise 15 — Mini SOC Brute-Force Detection Simulator
 # Advanced
 # This exercise combines while loops, lists, conditional statements, Boolean variables, and counters.
 
