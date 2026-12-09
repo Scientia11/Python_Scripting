@@ -199,13 +199,10 @@ print(createUserAccount("Peter", role="Security Analyst", department="SOC", acco
 
 
 # Exercise 5 — Passing a Variable Number of Arguments (*args)
-# Intermediate–Advanced
 # A SOC analyst needs a function that can process any number of suspicious IP addresses.
 
 # Define:
 # def investigateIPs(*ipAddresses):
-
-
 
 # Tasks:
 # 1. Define the function using *args.
@@ -217,7 +214,25 @@ print(createUserAccount("Peter", role="Security Analyst", department="SOC", acco
 # Challenge: Display the total number of IP addresses supplied in each function call.
 
 # Concept to understand: *args allows a function to receive a variable number of positional arguments. Inside the function, the collected arguments are available as a tuple.
-# Exercise 5 — Keyword Variable Arguments (**kwargs)
+
+def investigateIPs(*ipAddresses):
+    totalIPs = 0
+    for IP in ipAddresses:
+        totalIPs += 1
+        print(f"Investigating IP: {IP}")
+    else:
+        print("Total IPs: ", totalIPs)
+
+
+investigateIPs("10.4.20.4", "190.86.2.15")
+print("")
+investigateIPs("10.3.10.6", "193.25.7.32", "190.3.70.0", "195.70.4.10", "10.10.4.30")
+print("")
+investigateIPs()
+
+
+
+# Exercise 6 — Keyword Variable Arguments (**kwargs)
 # Advanced
 # You are building a function that generates flexible security incident reports.
 
