@@ -233,13 +233,10 @@ investigateIPs()
 
 
 # Exercise 6 — Keyword Variable Arguments (**kwargs)
-# Advanced
 # You are building a function that generates flexible security incident reports.
 
 # Define:
 # def generateIncidentReport(**incidentDetails):
-
-
 
 # Tasks:
 # 1. Define the function using **kwargs.
@@ -253,7 +250,27 @@ investigateIPs()
 # 4. Call it again with additional information, such as affectedSystem and incidentStatus.
 # 5. Print the total number of incident details supplied.
 # Challenge: Explain the difference between *args and **kwargs.
-# Exercise 6 — Understanding Variable Scope
+
+
+def generateIncidentReport(**incidentDetails):
+    print(f"Total Incident Details Supplied: {len(incidentDetails)}")
+    print("")
+
+    print("=== INCIDENT REPORT ===")
+    for item in incidentDetails:
+        print(f"{item}: {incidentDetails[item]}")
+
+# generateIncidentReport(incidentID=6453, sourceIP="10.36.73.3", attackType="Brute force", severity="High", analyst="Godfidence")
+generateIncidentReport(incidentID=6453, sourceIP="10.36.73.3", attackType="Brute force", severity="High", analyst="Godfidence", affectedSystem="Server2", incidentStatus="Under Investigation")
+
+# Challenge: Explain the difference between *args and **kwargs.
+# *args are passed as a tuple to the function while **args are passed as a dictionary to the function
+
+
+
+
+
+# Exercise 7 — Understanding Variable Scope
 # Advanced
 # Study the following code:
 # analystName = "Godsway"alertCount = 10def investigateAlert():    alertCount = 5    alertType = "Brute Force Attack"    print(analystName)    print(alertCount)    print(alertType)investigateAlert()print(analystName)print(alertCount)
