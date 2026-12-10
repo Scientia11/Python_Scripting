@@ -597,18 +597,16 @@ while not userInput:
 
 
 
-
-
-
-
 # Exercise 15 — Mini SOC Brute-Force Detection Simulator
-# Advanced
 # This exercise combines while loops, lists, conditional statements, Boolean variables, and counters.
 
 # You are monitoring login attempts from multiple IP addresses.
-# loginAttempts = [    "192.168.1.10",    "10.0.0.5",    "192.168.1.10",    "172.16.0.8",    "192.168.1.10",    "10.0.0.5",    "192.168.1.10",    "45.33.32.156"]index = 0targetIP = "192.168.1.10"failedAttempts = 0threshold = 3
-
-
+loginAttempts = ["192.168.1.10",    "10.0.0.5",    "192.168.1.10",    "172.16.0.8",    "192.168.1.10",    "10.0.0.5",    "192.168.1.10",    "45.33.32.156"]
+index = 0
+targetIP = "192.168.1.10"
+failedAttempts = 0
+threshold = 3
+attackDetected = False
 
 # Tasks:
 # 1. Use a while loop to examine every IP address in loginAttempts.
@@ -617,7 +615,32 @@ while not userInput:
 # 4. Display the number of occurrences of the target IP.
 # 5. When the number of occurrences exceeds the threshold, display "CRITICAL ALERT: Possible brute-force attack detected!".
 # 6. Display the final number of occurrences after processing the list.
+
 # Bonus challenges:
 # - Modify the program to stop processing immediately when the target IP exceeds the threshold.
 # - Use a Boolean variable called attackDetected to track whether a possible brute-force attack has been detected.
 # - Explain the difference between using break and allowing the while loop to finish naturally.
+
+
+while index < len(loginAttempts):
+    if loginAttempts[index] == targetIP:
+        failedAttempts += 1
+
+        print(f"Login Attempts: {failedAttempts}")
+
+        print("")
+
+        attackDetected = failedAttempts > threshold
+
+    if attackDetected:
+        print("CRITICAL ALERT: Possible brute-force attack detected!")
+        break
+
+    index += 1
+
+# - Explain the difference between using break and allowing the while loop to finish naturally.
+# Break terminates the loop the moment the threshold is exceeded, without it the loop only terminate when index >= len(loginAttempts)
+
+
+
+
