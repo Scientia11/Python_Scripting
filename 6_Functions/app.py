@@ -1,312 +1,312 @@
-# # FUNCTION DEFINITION
-# def greet():
-#     print("Hello there!")
-#     print("Welcome!")
+# FUNCTION DEFINITION
+def greet():
+    print("Hello there!")
+    print("Welcome!")
 
-# greet()
+greet()
 
-# # PARAMETERS AND ARGUMENTS
-# def greetVisitor(firstName, lastName):
-#     print(f"Hi {firstName} {lastName}.")
-#     print("Welcome!")
+# PARAMETERS AND ARGUMENTS
+def greetVisitor(firstName, lastName):
+    print(f"Hi {firstName} {lastName}.")
+    print("Welcome!")
 
-# greetVisitor("Godsway", "Addo")
-# greetVisitor("Peter", "Dawoe")
-
-
-# # TYPES  OF FUNCTIONS
-# # 1. functions that perform a task
-# def greeting(name):
-#     print(f"Hello, {name}!")
-
-# greeting("Godsway")
+greetVisitor("Godsway", "Addo")
+greetVisitor("Peter", "Dawoe")
 
 
-# # 2. functions that calculate a value
-# def getGreeting(name):
-#     return f"Hello, {name}!"
+# TYPES  OF FUNCTIONS
+# 1. functions that perform a task
+def greeting(name):
+    print(f"Hello, {name}!")
 
-# message = getGreeting("Ben")
-
-# print(message)
-
-
-# # In python functions return None by default if the programmer does not return anything
-# print(print())
+greeting("Godsway")
 
 
-# # Keyword Arguments
-# def increament(number, by):
-#     return number + by
+# 2. functions that calculate a value
+def getGreeting(name):
+    return f"Hello, {name}!"
 
-# print(increament(5, by=3))
+message = getGreeting("Ben")
 
-
-
-# # Default Parameters
-# def decreament(number, by=2):
-#     return number - by
-
-# print(decreament(10))
+print(message)
 
 
-# # Passing Variable Number of Arguments(prefix the parameter with an asteris)
-# def multiply(*numbers):
-#     total = 1
+# In python functions return None by default if the programmer does not return anything
+print(print())
 
-#     for number in numbers:
-#         total *= number
 
-#     return total
+# Keyword Arguments
+def increament(number, by):
+    return number + by
+
+print(increament(5, by=3))
+
+
+
+# Default Parameters
+def decreament(number, by=2):
+    return number - by
+
+print(decreament(10))
+
+
+# Passing Variable Number of Arguments(prefix the parameter with an asteris)
+def multiply(*numbers):
+    total = 1
+
+    for number in numbers:
+        total *= number
+
+    return total
 
  
-# print(multiply(3, 5, 2, 6, 6, 9))
+print(multiply(3, 5, 2, 6, 6, 9))
 
 
 
-# # **Args
-# def saveStudent(**student):
-#     print(student)
+# **Args
+def saveStudent(**student):
+    print(student)
 
-# saveStudent(id=2526140138, name="Godsway Addo", age=25)
-
-
-
-# # EXERCISE 1
-# def fizzBuzz(input):
-#     print("Input:", input)
-
-#     if (input % 3 == 0) and (input % 5 == 0):
-#         return "FizzBuzz"
-#     elif (input % 3 == 0):
-#         return "Fizz"
-#     elif (input % 5 == 0):
-#         return "Buzz"
-#     else:
-#         return input
-
-
-# print(fizzBuzz(7))
+saveStudent(id=2526140138, name="Godsway Addo", age=25)
 
 
 
+# EXERCISE 1
+def fizzBuzz(input):
+    print("Input:", input)
 
-# # Exercise 2 — Creating Your First SOC Function
-# # A SOC analyst needs a reusable function to display security alerts.
-
-# # Tasks:
-# # 1. Define a function called displayAlert().
-# # 2. The function should accept three parameters:
-# #    - alertType
-# #    - sourceIP
-# #    - severityLevel
-# # 3. Print a formatted security alert using an f-string.
-# # 4. Call the function three times with different arguments.
-# # Expected output example:
-# # ===== SECURITY ALERT =====
-# # Alert Type: Failed Login
-# # Source IP: 192.168.1.10
-# # Severity: High
-# # ==========================
-
-# # Challenge: Explain the difference between a function parameter and an argument using your code.
-
-# def displayAlert(alertType, sourceIP, severityLevel):
-#     return f"""
-#     ===== SECURITY ALERT =====
-#     Alert Type: {alertType}
-#     Source IP: {sourceIP}
-#     Severity: {severityLevel}
-#     ==========================
-#     """
+    if (input % 3 == 0) and (input % 5 == 0):
+        return "FizzBuzz"
+    elif (input % 3 == 0):
+        return "Fizz"
+    elif (input % 5 == 0):
+        return "Buzz"
+    else:
+        return input
 
 
-# print(displayAlert("Failed Login", "192.15.90.1", "High"))
-# print(displayAlert("Info", "10.15.10.1", "Normal"))
-# print(displayAlert("Failed Login", "197.5.70.10", "Low"))
-
-# # Challenge: Explain the difference between a function parameter and an argument using your code.
-# # "alertType" in my function definition is a parameter whiles "Failed Login" in the call to the function is an argumnet
+print(fizzBuzz(7))
 
 
 
 
-# # Exercise 3 — Function with Default Parameters
-# # You are developing an alert classification function.
+# Exercise 2 — Creating Your First SOC Function
+# A SOC analyst needs a reusable function to display security alerts.
 
-# # Create a function called classifyAlert() with these parameters:
-# # - alertType
-# # - severityLevel, with a default value of "Medium"
-# # - status, with a default value of "Under Investigation"
-# # Tasks:
-# # 1. Define the function using the specified default parameters.
-# # 2. Print all three values.
-# # 3. Call the function with only alertType.
-# # 4. Call it with alertType and severityLevel.
-# # 5. Call it with all three arguments.
-# # Challenge: Call the function using keyword arguments and deliberately change the order in which you supply the arguments.
+# Tasks:
+# 1. Define a function called displayAlert().
+# 2. The function should accept three parameters:
+#    - alertType
+#    - sourceIP
+#    - severityLevel
+# 3. Print a formatted security alert using an f-string.
+# 4. Call the function three times with different arguments.
+# Expected output example:
+# ===== SECURITY ALERT =====
+# Alert Type: Failed Login
+# Source IP: 192.168.1.10
+# Severity: High
+# ==========================
 
-# def classifyAlert(alertType, severityLevel = "Medium", status = "Under Investigation"):
-#     return f"""
-#     === ALERT CLASSIFICATION ===
-#     Alert Type: {alertType}
-#     Severity Level: {severityLevel}
-#     Status: {status}
-#      """
+# Challenge: Explain the difference between a function parameter and an argument using your code.
 
-# print(classifyAlert("Failed Login"))
-# print(classifyAlert("INFO", "Low"))
-# print(classifyAlert("Failed Login", "High", "Not Investigated"))
-
-# # Challenge: Call the function using keyword arguments and deliberately change the order in which you supply the arguments.
-# print(classifyAlert(status="Not Investigated", alertType="INFO", severityLevel="LOW"))
-# # from the result the arguments were still assisgned to the desired parameter despite changing their position.
-# # My conclusion: the order of passing keyword argumnets is not important
+def displayAlert(alertType, sourceIP, severityLevel):
+    return f"""
+    ===== SECURITY ALERT =====
+    Alert Type: {alertType}
+    Source IP: {sourceIP}
+    Severity: {severityLevel}
+    ==========================
+    """
 
 
-# # Exercise 4 — Positional and Keyword Arguments
-# # Create a function called createUserAccount() that accepts:
-# # - userName
-# # - department
-# # - role
-# # - accountStatus
-# # Tasks:
-# # 1. Define the function.
-# # 2. Print a formatted user account report.
-# # 3. Call the function using positional arguments.
-# # 4. Call it again using keyword arguments.
-# # 5. Call it using a combination of positional and keyword arguments.
-# # Challenge: What happens if you provide a positional argument after a keyword argument in a function call? Test your understanding.
+print(displayAlert("Failed Login", "192.15.90.1", "High"))
+print(displayAlert("Info", "10.15.10.1", "Normal"))
+print(displayAlert("Failed Login", "197.5.70.10", "Low"))
 
-# def createUserAccount(userName, department, role, accountStatus):
-#     return f"""
-#      === USER ACCOUNT REPORT ===
-#      Username: {userName}
-#      Department: {department}
-#      Role: {role}
-#      Account Status: {accountStatus}
-#      ============================
-#      """
-
-# print(createUserAccount("Godsway", "SOC", "Security Analyst", "Active"))
-# print(createUserAccount(accountStatus="Locked", role="Incident Responder", department="SOC" ,userName="Kofi"))
-# print(createUserAccount("Peter", role="Security Analyst", department="SOC", accountStatus="Active"))
-
-# # Challenge: What happens if you provide a positional argument after a keyword argument in a function call? Test your understanding.
-# # I got an error. Positional arguments cannot come after keyword argumnets
+# Challenge: Explain the difference between a function parameter and an argument using your code.
+# "alertType" in my function definition is a parameter whiles "Failed Login" in the call to the function is an argumnet
 
 
 
 
-# # Exercise 5 — Passing a Variable Number of Arguments (*args)
-# # A SOC analyst needs a function that can process any number of suspicious IP addresses.
+# Exercise 3 — Function with Default Parameters
+# You are developing an alert classification function.
 
-# # Define:
-# # def investigateIPs(*ipAddresses):
+# Create a function called classifyAlert() with these parameters:
+# - alertType
+# - severityLevel, with a default value of "Medium"
+# - status, with a default value of "Under Investigation"
+# Tasks:
+# 1. Define the function using the specified default parameters.
+# 2. Print all three values.
+# 3. Call the function with only alertType.
+# 4. Call it with alertType and severityLevel.
+# 5. Call it with all three arguments.
+# Challenge: Call the function using keyword arguments and deliberately change the order in which you supply the arguments.
 
-# # Tasks:
-# # 1. Define the function using *args.
-# # 2. Use a for loop inside the function to examine every IP address.
-# # 3. Print each IP address with the message "Investigating IP:".
-# # 4. Call the function with two IP addresses.
-# # 5. Call it again with five IP addresses.
-# # 6. Call it without supplying any arguments.
-# # Challenge: Display the total number of IP addresses supplied in each function call.
+def classifyAlert(alertType, severityLevel = "Medium", status = "Under Investigation"):
+    return f"""
+    === ALERT CLASSIFICATION ===
+    Alert Type: {alertType}
+    Severity Level: {severityLevel}
+    Status: {status}
+     """
 
-# # Concept to understand: *args allows a function to receive a variable number of positional arguments. Inside the function, the collected arguments are available as a tuple.
+print(classifyAlert("Failed Login"))
+print(classifyAlert("INFO", "Low"))
+print(classifyAlert("Failed Login", "High", "Not Investigated"))
 
+# Challenge: Call the function using keyword arguments and deliberately change the order in which you supply the arguments.
+print(classifyAlert(status="Not Investigated", alertType="INFO", severityLevel="LOW"))
+# from the result the arguments were still assisgned to the desired parameter despite changing their position.
+# My conclusion: the order of passing keyword argumnets is not important
+
+
+# Exercise 4 — Positional and Keyword Arguments
+# Create a function called createUserAccount() that accepts:
+# - userName
+# - department
+# - role
+# - accountStatus
+# Tasks:
+# 1. Define the function.
+# 2. Print a formatted user account report.
+# 3. Call the function using positional arguments.
+# 4. Call it again using keyword arguments.
+# 5. Call it using a combination of positional and keyword arguments.
+# Challenge: What happens if you provide a positional argument after a keyword argument in a function call? Test your understanding.
+
+def createUserAccount(userName, department, role, accountStatus):
+    return f"""
+     === USER ACCOUNT REPORT ===
+     Username: {userName}
+     Department: {department}
+     Role: {role}
+     Account Status: {accountStatus}
+     ============================
+     """
+
+print(createUserAccount("Godsway", "SOC", "Security Analyst", "Active"))
+print(createUserAccount(accountStatus="Locked", role="Incident Responder", department="SOC" ,userName="Kofi"))
+print(createUserAccount("Peter", role="Security Analyst", department="SOC", accountStatus="Active"))
+
+# Challenge: What happens if you provide a positional argument after a keyword argument in a function call? Test your understanding.
+# I got an error. Positional arguments cannot come after keyword argumnets
+
+
+
+
+# Exercise 5 — Passing a Variable Number of Arguments (*args)
+# A SOC analyst needs a function that can process any number of suspicious IP addresses.
+
+# Define:
 # def investigateIPs(*ipAddresses):
-#     totalIPs = 0
-#     for IP in ipAddresses:
-#         totalIPs += 1
-#         print(f"Investigating IP: {IP}")
-#     else:
-#         print("Total IPs: ", totalIPs)
+
+# Tasks:
+# 1. Define the function using *args.
+# 2. Use a for loop inside the function to examine every IP address.
+# 3. Print each IP address with the message "Investigating IP:".
+# 4. Call the function with two IP addresses.
+# 5. Call it again with five IP addresses.
+# 6. Call it without supplying any arguments.
+# Challenge: Display the total number of IP addresses supplied in each function call.
+
+# Concept to understand: *args allows a function to receive a variable number of positional arguments. Inside the function, the collected arguments are available as a tuple.
+
+def investigateIPs(*ipAddresses):
+    totalIPs = 0
+    for IP in ipAddresses:
+        totalIPs += 1
+        print(f"Investigating IP: {IP}")
+    else:
+        print("Total IPs: ", totalIPs)
 
 
-# investigateIPs("10.4.20.4", "190.86.2.15")
-# print("")
-# investigateIPs("10.3.10.6", "193.25.7.32", "190.3.70.0", "195.70.4.10", "10.10.4.30")
-# print("")
-# investigateIPs()
+investigateIPs("10.4.20.4", "190.86.2.15")
+print("")
+investigateIPs("10.3.10.6", "193.25.7.32", "190.3.70.0", "195.70.4.10", "10.10.4.30")
+print("")
+investigateIPs()
 
 
 
-# # Exercise 6 — Keyword Variable Arguments (**kwargs)
-# # You are building a function that generates flexible security incident reports.
+# Exercise 6 — Keyword Variable Arguments (**kwargs)
+# You are building a function that generates flexible security incident reports.
 
-# # Define:
-# # def generateIncidentReport(**incidentDetails):
-
-# # Tasks:
-# # 1. Define the function using **kwargs.
-# # 2. Use a for loop to display every key and its corresponding value.
-# # 3. Call the function with the following information:
-# #    - incidentID
-# #    - sourceIP
-# #    - attackType
-# #    - severity
-# #    - analyst
-# # 4. Call it again with additional information, such as affectedSystem and incidentStatus.
-# # 5. Print the total number of incident details supplied.
-# # Challenge: Explain the difference between *args and **kwargs.
-
-
+# Define:
 # def generateIncidentReport(**incidentDetails):
-#     print(f"Total Incident Details Supplied: {len(incidentDetails)}")
-#     print("")
 
-#     print("=== INCIDENT REPORT ===")
-#     for item in incidentDetails:
-#         print(f"{item}: {incidentDetails[item]}")
-
-# # generateIncidentReport(incidentID=6453, sourceIP="10.36.73.3", attackType="Brute force", severity="High", analyst="Godfidence")
-# generateIncidentReport(incidentID=6453, sourceIP="10.36.73.3", attackType="Brute force", severity="High", analyst="Godfidence", affectedSystem="Server2", incidentStatus="Under Investigation")
-
-# # Challenge: Explain the difference between *args and **kwargs.
-# # *args are passed as a tuple to the function while **args are passed as a dictionary to the function
-
-
-
+# Tasks:
+# 1. Define the function using **kwargs.
+# 2. Use a for loop to display every key and its corresponding value.
+# 3. Call the function with the following information:
+#    - incidentID
+#    - sourceIP
+#    - attackType
+#    - severity
+#    - analyst
+# 4. Call it again with additional information, such as affectedSystem and incidentStatus.
+# 5. Print the total number of incident details supplied.
+# Challenge: Explain the difference between *args and **kwargs.
 
 
-# # Exercise 7 — Understanding Variable Scope
-# # Study the following code:
+def generateIncidentReport(**incidentDetails):
+    print(f"Total Incident Details Supplied: {len(incidentDetails)}")
+    print("")
+
+    print("=== INCIDENT REPORT ===")
+    for item in incidentDetails:
+        print(f"{item}: {incidentDetails[item]}")
+
+# generateIncidentReport(incidentID=6453, sourceIP="10.36.73.3", attackType="Brute force", severity="High", analyst="Godfidence")
+generateIncidentReport(incidentID=6453, sourceIP="10.36.73.3", attackType="Brute force", severity="High", analyst="Godfidence", affectedSystem="Server2", incidentStatus="Under Investigation")
+
+# Challenge: Explain the difference between *args and **kwargs.
+# *args are passed as a tuple to the function while **args are passed as a dictionary to the function
+
+
+
+
+
+# Exercise 7 — Understanding Variable Scope
+# Study the following code:
+analystName = "Godsway"
+alertCount = 10
+
+def investigateAlert():  
+    alertCount =  5    
+    alertType = "Brute Force Attack"    
+    print(analystName)    
+    print(alertCount)    
+    print(alertType)
+    
+investigateAlert()
+print(analystName)
+print(alertCount)
+
+
+# Tasks:
+# 1. Predict the output before running the code.
+# 2. Identify the global variables.
+# 3. Identify the local variables.
+# 4. Explain why analystName can be accessed inside the function.
+# 5. Explain why the value of alertCount outside the function remains unchanged.
+
+# 2. Identify the global variables.
 # analystName = "Godsway"
 # alertCount = 10
 
-# def investigateAlert():  
-#     alertCount =  5    
-#     alertType = "Brute Force Attack"    
-#     print(analystName)    
-#     print(alertCount)    
-#     print(alertType)
-    
-# investigateAlert()
-# print(analystName)
-# print(alertCount)
+# 3. Identify the local variables.
+# alertCount = 5    
+# alertType = "Brute Force Attack" 
 
+# 4. Explain why analystName can be accessed inside the function.
+# because its a global variable and theres no local variable with the same name to override it
 
-# # Tasks:
-# # 1. Predict the output before running the code.
-# # 2. Identify the global variables.
-# # 3. Identify the local variables.
-# # 4. Explain why analystName can be accessed inside the function.
-# # 5. Explain why the value of alertCount outside the function remains unchanged.
-
-# # 2. Identify the global variables.
-# # analystName = "Godsway"
-# # alertCount = 10
-
-# # 3. Identify the local variables.
-# # alertCount = 5    
-# # alertType = "Brute Force Attack" 
-
-# # 4. Explain why analystName can be accessed inside the function.
-# # because its a global variable and theres no local variable with the same name to override it
-
-# # 5. Explain why the value of alertCount outside the function remains unchanged.
-# # beacause the scope of the local variable is limited only to the function and unique from the external or global variable, hence goes out of scope after the function execution. its a global variable
+# 5. Explain why the value of alertCount outside the function remains unchanged.
+# beacause the scope of the local variable is limited only to the function and unique from the external or global variable, hence goes out of scope after the function execution. its a global variable
 
 
 
@@ -348,13 +348,10 @@ print("Risk Score: ", calculateRiskScore(failedLogins=6, affectedSystems=5, seve
 
 
 # Exercise 9 — Combining *args and Default Parameters
-# Advanced
 # A SOC analyst wants to calculate the average response time for security incidents.
 
 # Define a function called:
 # def calculateAverageResponseTime(*responseTimes):
-
-
 
 # Tasks:
 # 1. Accept any number of response times.
@@ -362,20 +359,27 @@ print("Risk Score: ", calculateRiskScore(failedLogins=6, affectedSystems=5, seve
 # 3. Calculate and return the average.
 # 4. Call the function with these response times:
 # responseTimes = [12, 18, 25, 10, 15]
-
-
-
 # 5. Print the returned average.
 
 # Challenge: Modify the function to accept a default parameter called unit, with a default value of "seconds", and include that unit in the output.
 
-# Important: Think about how Python handles default parameters alongside *args. The function's parameter order matters.
+def calculateAverageResponseTime(*responseTimes, unit="seconds"):
+    totalResponseTime = 0
+    averageResponseTime = 0
 
+    for time in responseTimes:
+        totalResponseTime += time
+    else:
+        averageResponseTime = totalResponseTime / len(responseTimes)
+
+    return str(averageResponseTime) + unit
+
+
+print("Average Response Time: ", calculateAverageResponseTime(12, 18, 25, 10, 15))
 
 
 
 # Exercise 10 — Mini SOC Alert Management System
-# Advanced
 # You are developing a reusable SOC alert management system.
 
 # Create the following functions:
@@ -389,6 +393,21 @@ print("Risk Score: ", calculateRiskScore(failedLogins=6, affectedSystems=5, seve
 # - severity="Medium"
 # It should return a formatted alert report.
 
+def registerAlert(alertID, alertType, sourceIP, severity="Medium"):
+    return f"""
+     === ALERT REPORT ===
+     Alert ID: {alertID}
+     Alert Type: {alertType}
+     Source IP: {sourceIP}
+     Severity: {severity}
+     ====================
+     """
+
+
+print(registerAlert(65476, "INFO", "194.33.5.33"))
+print(registerAlert(454536, "FAILED-LOGIN", "194.3.50.3"))
+
+
 # Function 2: calculateAlertRisk()
 
 # Parameters:
@@ -396,9 +415,24 @@ print("Risk Score: ", calculateRiskScore(failedLogins=6, affectedSystems=5, seve
 # - threshold=5
 # It should return "High Risk" if failed attempts are greater than or equal to the threshold; otherwise, return "Low Risk".
 
+def calculateAlertRisk(failedAttempts, threshold=5):
+    return "High Risk" if failedAttempts >= threshold else "Low Risk"
+
+print(calculateAlertRisk(3))
+print(calculateAlertRisk(7))
+
 # Function 3: displayInvestigationTeam()
 
 # Use *args to accept any number of analyst names and display them.
+
+def displayInvestigationTeam(*names):
+    print("Investigation Team")
+    for name in names:
+         print(name)
+
+displayInvestigationTeam("joe", "ben", "kofi")
+displayInvestigationTeam("Atsu", "Godfidence", "johnson", "peter")
+
 
 # Tasks:
 # 1. Create all three functions.
@@ -407,6 +441,15 @@ print("Risk Score: ", calculateRiskScore(failedLogins=6, affectedSystems=5, seve
 # 4. Display the results.
 # 5. Use different arguments in each function call.
 # Challenge: Add a fourth function called generateFinalReport() that uses **kwargs to accept and display additional incident information.
+
+
+
+
+
+
+
+
+
 
 
 
