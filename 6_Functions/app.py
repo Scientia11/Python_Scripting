@@ -421,6 +421,8 @@ def calculateAlertRisk(failedAttempts, threshold=5):
 print(calculateAlertRisk(3))
 print(calculateAlertRisk(7))
 
+
+
 # Function 3: displayInvestigationTeam()
 
 # Use *args to accept any number of analyst names and display them.
@@ -440,22 +442,13 @@ displayInvestigationTeam("Atsu", "Godfidence", "johnson", "peter")
 # 3. Store the returned values from the first two functions in variables.
 # 4. Display the results.
 # 5. Use different arguments in each function call.
-# Challenge: Add a fourth function called generateFinalReport() that uses **kwargs to accept and display additional incident information.
-
-
-
-
-
-
-
-
 
 
 
 
 
 # Exercise 11 — Final Challenge: SOC Incident Analysis Engine
-# Advanced
+
 # This is your main practical challenge. You will design a small, reusable incident analysis engine using the concepts you've learned.
 
 # Your system should support multiple incident records.
@@ -473,18 +466,69 @@ displayInvestigationTeam("Atsu", "Godfidence", "johnson", "peter")
 # - Print the incident information.
 # - Determine whether the failed attempts meet a threshold of 5.
 # - Return "Suspicious Activity" or "Normal Activity".
+
+def analyseIncident(incidentID, sourceIP, failedAttempts, severity="Medium"):
+    print(f"""
+     === INCIDENT ANALYSIS ===
+     Incident ID: {incidentID}
+     Source IP: {sourceIP}
+     Failed Attempts: {failedAttempts}
+     Severity: {severity}
+     ==========================
+     """)
+    return "Suspicious Activity" if failedAttempts >= 5 else "Normal Activity"
+
+
+analyseIncident(5646, "10.3.29.30", 5, "High")
+
+
+
 # Function 2: calculateTotalIncidents(*incidentCounts)
 
 # Requirements:
 # - Accept any number of incident counts.
 # - Calculate and return their total.
-# Function 3: generateAnalystReport(analystName, department="Security Operations", *incidentTypes, **additionalDetails)
 
-# Requirements:
-# - Display the analyst's name.
-# - Display the department.
-# - Display all incident types supplied.
-# - Display all additional details supplied as keyword arguments.
+def calculateTotalIncidents(*incidentCounts):
+    totalCount = 0
+    for count in incidentCounts:
+        totalCount += count
+
+    return totalCount
+
+
+print("Total Incidents: ", calculateTotalIncidents(4, 7, 3))
+
+
+
+# # Function 3: generateAnalystReport(analystName, department="Security Operations", *incidentTypes, **additionalDetails)
+
+# # Requirements:
+# # - Display the analyst's name.
+# # - Display the department.
+# # - Display all incident types supplied.
+# # - Display all additional details supplied as keyword arguments.
+
+# def generateAnalystReport(analystName, department="Security Operations", *incidentTypes, **additionalDetails):
+    
+#    def incidentType(types):
+#      for type in types:
+#             return type
+
+
+
+#     return f"""
+#      === ANALYST REPORT ===
+#      Analyst's Name: {analystName}
+#      Department: {department}
+#      Incident Types: {incidentType(incidentTypes)}
+
+
+#      """
+
+# print(generateAnalystReport("joe", "Info", "Failed-login"))
+
+
 # Function 4: displaySystemStatus(status="Operational")
 
 # Requirements:
