@@ -1,0 +1,46 @@
+letters = ["a", "b", "c", "d"]
+
+number = [[0, 1], [2, 3], [4, 5]]
+
+# Use * to repeat items in a list
+zeros = [0] * 10
+print(zeros)
+
+# Use + to concatenate multiple lists
+combined = zeros + letters
+print(combined)
+
+# list() built in function
+numbers = list(range(20))
+print(numbers)
+
+char = list("Hello world!")
+print(char)
+
+
+# Use len() to determine the length of a list
+print(len(char))
+
+
+# Accessing Elements In A List
+names = ["joe", "Kofi", "ben", "sarah"]
+
+# use sqaure brackets to access elements
+print(names[0])
+
+names[0] = "godsway"
+print(names)
+
+# negative index starts from the end of the list backwards
+print(names[-1])
+
+
+# slicing a list
+print(names[0:2])
+
+print(names[0:])
+
+print(names[:3])
+
+print(names[:])
+
