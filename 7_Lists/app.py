@@ -44,3 +44,35 @@ print(names[:3])
 
 print(names[:])
 
+
+# Using Steps
+numbers = list(range(20))
+
+print(numbers[::2])
+
+print(numbers[::3])
+
+print(numbers[::-1])
+
+print(numbers[::-2])
+
+
+# List Unpacking
+numbers = [1, 2, 3, 4, 4, 4, 7]
+
+first, second, *others, last = numbers
+
+print(first)
+print(second)
+print(others)
+print(last)
+
+
+
+
+
+
+
+
+
+
