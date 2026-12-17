@@ -68,6 +68,22 @@ print(others)
 print(last)
 
 
+# Looping Over List
+letters = ["a", "b", "c"]
+
+for Letter in enumerate(letters):
+    index, letter = Letter
+
+    print(index, letter)
+
+
+
+
+
+
+
+
+
 
 
 
