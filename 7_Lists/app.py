@@ -76,6 +76,32 @@ for Letter in enumerate(letters):
 
     print(index, letter)
 
+# Adding and removing items
+letters = ["a", "b", "c"]
+
+# add to the end of a list
+letters.append("d")
+print(letters)
+
+# add an item at a specified position
+letters.insert(0, "x")
+letters.insert(2, "x")
+print(letters)
+
+
+
+# remove items
+letters.pop()
+print(letters)
+
+letters.remove("b")
+print(letters)
+
+del letters[0:2]
+print(letters)
+
+letters.clear()
+print(letters)
 
 
 
