@@ -105,6 +105,15 @@ print(letters)
 
 
 
+#Finding Elements
+letters = ["a", "b", "c"]
+
+if "b" in letters:
+    print(letters.index("b"))
+
+print(letters.count("d"))
+
+
 
 
 
