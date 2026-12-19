@@ -114,6 +114,17 @@ if "b" in letters:
 print(letters.count("d"))
 
 
+# Sorting Items
+numbers = [2, 74, 7, 5, 95]
+
+# ascending
+numbers.sort()
+
+# descending
+numbers.sort(reverse=True)
+
+# using the sorted() function
+print(sorted(numbers))
 
 
 
