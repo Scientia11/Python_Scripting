@@ -127,7 +127,19 @@ numbers.sort(reverse=True)
 print(sorted(numbers))
 
 
+# Lambda functions
+items = [
+    ("product1", 6),
+    ("product3", 23),
+    ("product2", 12),
+]
 
+# def sort_items(item):
+#     return item[1]
+
+
+items.sort(key=lambda item:item[1], reverse=True)
+print(items)
 
 
 
