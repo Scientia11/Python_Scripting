@@ -143,6 +143,32 @@ print(items)
 
 
 
+# Map function
+fruits = [
+    ("mango", 36),
+    ("apple", 8),
+    ("orange", 23)]
+
+
+
+prices = []
+
+for fruit in fruits:
+    prices.append(fruit[1])
+
+print(prices)
+
+
+
+# implementing the same logic using map and lambda functions
+prices = list(map(lambda fruit:fruit[1], fruits))
+
+print(prices)
+
+
+
+
+
 
 
 
