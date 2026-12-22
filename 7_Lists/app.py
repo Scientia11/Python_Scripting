@@ -167,7 +167,19 @@ print(prices)
 
 
 
+# filter function
+expensiveFruits = []
 
+for fruit in fruits:
+    if fruit[1] > 10:
+        expensiveFruits.append(fruit)
+
+print(expensiveFruits)
+
+
+# implementing same logic with lambda
+expensiveFruits = list(filter(lambda fruit:fruit[1] > 10, fruits))
+print(expensiveFruits)
 
 
 
