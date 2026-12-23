@@ -177,14 +177,25 @@ for fruit in fruits:
 print(expensiveFruits)
 
 
-# implementing same logic with lambda
+# # implementing same logic with lambda
 expensiveFruits = list(filter(lambda fruit:fruit[1] > 10, fruits))
 print(expensiveFruits)
 
 
+# List Comprehensions
+# syntax: [expression for item in items]
+
+# implementing the map logic with list comprehensions
+prices = [fruit[1] for fruit in fruits]
+# print(prices)
 
 
+# implementing the filter logic with list comprehensions
+filter = [fruit for fruit in fruits if fruit[1] >= 10]
+print(filter)
 
+
+# Zip functions
 
 
 
