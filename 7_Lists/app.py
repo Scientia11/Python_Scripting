@@ -195,7 +195,42 @@ filter = [fruit for fruit in fruits if fruit[1] >= 10]
 print(filter)
 
 
-# Zip functions
+# Zip Functions
+list1 = [1, 2, 3, 4]
+list2 = [10, 20, 30, 40]
 
+print(list(zip("abc", list1, list2)))
+
+
+# Stacks - LAST IN FIRST OUT
+browsing_session = []
+
+# add stacks items
+browsing_session.append(1)
+browsing_session.append(2)
+browsing_session.append(3)
+
+# remove stack items
+browsing_session.pop()
+
+print(browsing_session)
+
+if not []:
+    print("stack empty")
+
+
+
+
+# Queues - FIRST IN FIRST OUT
+from collections import deque
+queue = deque([])
+
+queue.append(1)
+queue.append(2)
+queue.append(3)
+
+queue.popleft()
+
+print(queue)
 
 
