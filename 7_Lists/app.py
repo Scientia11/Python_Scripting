@@ -234,3 +234,22 @@ queue.popleft()
 print(queue)
 
 
+
+# TUPLES = It is a read only list
+point = (1, 2) + (3, 4) * 2
+
+print(point)
+
+# converting lists to tuples
+letters = tuple("Hello")
+
+print(letters)
+
+
+
+
+
+
+
+
+
